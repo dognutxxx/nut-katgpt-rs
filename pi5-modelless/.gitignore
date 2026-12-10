@@ -2,3 +2,5 @@
 /memory.csv
 /trajectory.csv
 /memory.tmp
+/teacher_queue.csv
+/verified_cases.csv
