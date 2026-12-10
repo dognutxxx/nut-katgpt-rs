@@ -1,3 +1,4 @@
+mod edge;
 use std::{fs::{self, OpenOptions}, io::{self, Write}, time::{Instant, Duration}, thread};
 
 const NAMES: [&str; 4] = ["Cooling", "Ventilation", "Dehumidify", "Maintain"];
@@ -79,10 +80,11 @@ fn main()->io::Result<()>{
     let fast=args.iter().any(|a|a=="--fast");
     let steps=args.iter().position(|a|a=="--steps").and_then(|i|args.get(i+1)).and_then(|s|s.parse::<usize>().ok()).unwrap_or(100);
     let mut mem=load()?;
+    if args.iter().any(|a|a=="--shadow") { return edge::shadow(&mem); }
     let mut log=OpenOptions::new().create(true).append(true).open("trajectory.csv")?;
     if log.metadata()?.len()==0 {writeln!(log,"step,context,temp,rh,co2,voc,hr,action,next_temp,next_rh,next_co2,reward,decision_us")?;}
     let mut s=State{temp:28.0,rh:65.0,co2:1100.0,voc:120.0,hr:68.0};
-    println!("Modelless AI v0.2 | SIMULATION ONLY | no hardware output");
+    println!("Modelless AI v1.0 research | SIMULATION ONLY | no hardware output");
     for step in 0..steps {
         // 50 synthetic readings, nominally 10 Hz. Real sensors must replace this source.
         for tick in 0..50 {
